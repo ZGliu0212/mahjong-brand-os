@@ -1,72 +1,75 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Key, FileText, Package, TrendingUp } from 'lucide-react';
+import { useI18n } from '@/lib/i18n-context';
 
 export default function DashboardPage() {
+  const { t } = useI18n();
+
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Dashboard</h2>
-        <p className="text-sm text-zinc-500 mt-1">
-          Welcome to Mahjong Brand OS — your B2B content platform.
-        </p>
+        <h2 className="text-2xl font-bold tracking-tight">{t('dash.title')}</h2>
+        <p className="text-sm text-zinc-500 mt-1">{t('dash.welcome')}</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-500">Total Keywords</CardTitle>
+            <CardTitle className="text-sm font-medium text-zinc-500">{t('dash.totalKeywords')}</CardTitle>
             <Key className="h-4 w-4 text-emerald-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-zinc-400 mt-1">Add keywords to get started</p>
+            <p className="text-xs text-zinc-400 mt-1">{t('dash.addKeywords')}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-500">Blog Posts</CardTitle>
+            <CardTitle className="text-sm font-medium text-zinc-500">{t('dash.blogPosts')}</CardTitle>
             <FileText className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-zinc-400 mt-1">0 published</p>
+            <p className="text-xs text-zinc-400 mt-1">0 {t('dash.published')}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-500">Products</CardTitle>
+            <CardTitle className="text-sm font-medium text-zinc-500">{t('dash.products')}</CardTitle>
             <Package className="h-4 w-4 text-purple-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-zinc-400 mt-1">Across 0 collections</p>
+            <p className="text-xs text-zinc-400 mt-1">{t('dash.collections')}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-500">Competitors</CardTitle>
+            <CardTitle className="text-sm font-medium text-zinc-500">{t('dash.competitors')}</CardTitle>
             <TrendingUp className="h-4 w-4 text-orange-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-zinc-400 mt-1">Track your competitors</p>
+            <p className="text-xs text-zinc-400 mt-1">{t('dash.trackCompetitors')}</p>
           </CardContent>
         </Card>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Quick Start</CardTitle>
+          <CardTitle>{t('dash.quickStart')}</CardTitle>
         </CardHeader>
         <CardContent>
           <ol className="list-decimal list-inside space-y-2 text-sm text-zinc-600">
-            <li>Go to <strong>Keywords</strong> and add your target keywords</li>
-            <li>Use <strong>Blog → AI Generate</strong> to create SEO-optimized blog posts</li>
-            <li>Manage your <strong>Products</strong> and auto-generate descriptions</li>
-            <li>Add <strong>Competitors</strong> to analyze their content strategy</li>
+            <li>{t('dash.step1')}</li>
+            <li>{t('dash.step2')}</li>
+            <li>{t('dash.step3')}</li>
+            <li>{t('dash.step4')}</li>
           </ol>
         </CardContent>
       </Card>

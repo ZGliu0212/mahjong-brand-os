@@ -15,3 +15,24 @@ export function createClient() {
   client = createBrowserClient(url, key);
   return client;
 }
+
+export async function getCurrentUser() {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  return user;
+}
+
+export async function signOut() {
+  const supabase = createClient();
+  await supabase.auth.signOut();
+}
+
+export async function signInWithEmail(email: string, password: string) {
+  const supabase = createClient();
+  return supabase.auth.signInWithPassword({ email, password });
+}
+
+export async function signUpWithEmail(email: string, password: string) {
+  const supabase = createClient();
+  return supabase.auth.signUp({ email, password });
+}

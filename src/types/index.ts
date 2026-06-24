@@ -101,3 +101,15 @@ export interface CollectionGenerateResult {
   seo_title: string;
   seo_description: string;
 }
+
+// ==================== 加密存储密码 ====================
+export interface StoredPassword {
+  id: string;
+  user_id: string;
+  site_name: string;
+  site_url: string | null;
+  username: string;
+  encrypted_password: string;
+  notes: string | null;
+  created_at: string;
+}

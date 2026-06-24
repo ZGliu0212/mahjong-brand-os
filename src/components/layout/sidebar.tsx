@@ -10,27 +10,31 @@ import {
   Users,
   Sparkles,
   ChevronLeft,
+  Lock,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-
-const navItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/keywords', label: 'Keywords', icon: Key },
-  {
-    label: 'Blog',
-    icon: FileText,
-    children: [
-      { href: '/blog', label: 'All Posts' },
-      { href: '/blog/generate', label: 'AI Generate', icon: Sparkles },
-    ],
-  },
-  { href: '/products', label: 'Products', icon: Package },
-  { href: '/competitors', label: 'Competitors', icon: Users },
-];
+import { useI18n } from '@/lib/i18n-context';
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { t } = useI18n();
+
+  const navItems = [
+    { href: '/dashboard', label: t('nav.dashboard'), icon: LayoutDashboard },
+    { href: '/keywords', label: t('nav.keywords'), icon: Key },
+    {
+      label: t('nav.blog'),
+      icon: FileText,
+      children: [
+        { href: '/blog', label: t('nav.allPosts') },
+        { href: '/blog/generate', label: t('nav.aiGenerate'), icon: Sparkles },
+      ],
+    },
+    { href: '/products', label: t('nav.products'), icon: Package },
+    { href: '/competitors', label: t('nav.competitors'), icon: Users },
+    { href: '/passwords', label: t('nav.passwordVault'), icon: Lock },
+  ];
 
   return (
     <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r bg-white dark:bg-zinc-950">
@@ -39,8 +43,8 @@ export function AppSidebar() {
           MB
         </div>
         <div>
-          <h1 className="text-sm font-semibold">Mahjong Brand OS</h1>
-          <p className="text-xs text-zinc-500">B2B Content Platform</p>
+          <h1 className="text-sm font-semibold">{t('brand.title')}</h1>
+          <p className="text-xs text-zinc-500">{t('brand.subtitle')}</p>
         </div>
       </div>
 
@@ -109,7 +113,7 @@ export function AppSidebar() {
         <Link href="/dashboard">
           <Button variant="ghost" size="sm" className="w-full justify-start text-zinc-500">
             <ChevronLeft className="h-4 w-4" />
-            Collapse
+            {t('nav.collapse')}
           </Button>
         </Link>
       </div>
