@@ -5,7 +5,7 @@ let client: OpenAI | null = null;
 function getClient(): OpenAI {
   if (client) return client;
 
-  const apiKey = process.env.NEXT_PUBLIC_DEEPSEEK_API_KEY;
+const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey || apiKey === 'your_deepseek_api_key') {
     throw new Error('DeepSeek API Key must be configured in .env.local');
   }
